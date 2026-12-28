@@ -228,7 +228,8 @@ const vid=$('#vid'),pasos=[...document.querySelectorAll('.proc [data-t]')];let p
 const marca=()=>{let n=0;pasos.forEach((b,i)=>{if(vid.currentTime+.04>=+b.dataset.t)n=i});pasos.forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};
 let vr;const sigue=()=>{marca();if(!vid.paused)vr=requestAnimationFrame(sigue)};
 vid.addEventListener('play',()=>{cancelAnimationFrame(vr);sigue()});vid.addEventListener('seeked',marca);
-const va=t=>{const f=()=>{vid.currentTime=t;vid.play().catch(()=>{})};if(vid.readyState)f();else{vid.addEventListener('loadedmetadata',f,{once:true});vid.preload='auto';vid.load()}};
+let meta=null;const salta=()=>{if(meta===null)return;if(Math.abs(vid.currentTime-meta)>.3&&!vid.seeking)vid.currentTime=meta};['loadedmetadata','loadeddata','canplay'].forEach(e=>vid.addEventListener(e,salta));vid.addEventListener('timeupdate',()=>{if(meta!==null){if(vid.currentTime>=meta-.1&&vid.currentTime<meta+1.5)meta=null;else salta()}});
+const va=t=>{meta=t;paro=false;vid.preload='auto';if(vid.readyState)vid.currentTime=t;vid.play().catch(()=>{})};
 pasos.forEach(b=>b.onclick=()=>va(+b.dataset.t+.02));
 if(!quieto)new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!vid.ended&&!paro)vid.play().catch(()=>{})}else if(!vid.paused){vid.pause();paro=false}},{threshold:.5}).observe(vid);
 vid.addEventListener('pause',()=>{const r=vid.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)paro=true});
