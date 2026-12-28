@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Smart Building Uruguay | Casas en wood frame y steel frame</title>
+<meta name="description" content="Casas en wood frame y steel frame en Maldonado y Rocha. Mirá la estructura y la casa terminada. Referencia: USD 1.500 por m² más IVA y BPS.">
+<meta property="og:title" content="Smart Building Uruguay">
+<meta property="og:description" content="Casas en wood frame y steel frame en Maldonado y Rocha. De la estructura a la casa terminada.">
+<meta property="og:image" content="https://smartbuildinguruguay.github.io/Presupuestos/web/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://smartbuildinguruguay.github.io/Presupuestos/web/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smartbuildinguruguay.github.io/Presupuestos/web/">
+<meta name="theme-color" content="#5c6168">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235c6168'/%3E%3Cpath d='M4 17 16 7l12 10M16 7v18M7 15v10M25 15v10M7 17h18' fill='none' stroke='%23ffb347' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--pizarra:#5c6168;--hondo:#33383d;--claro:#e8ebec;--tinta:#1e2327;--gris:#525a61;--ambar:#ffb347;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--tinta);background:var(--claro)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ol,figure{margin:0}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+h1,h2{font-weight:680;font-stretch:88%;line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.6vw,4.5rem)}
+h2{font-size:clamp(1.9rem,4vw,3.1rem)}
+h3{font-weight:650;font-stretch:92%;font-size:1.5rem;line-height:1.15;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;background:var(--ambar);color:var(--tinta);font-weight:640;text-decoration:none;border-radius:3px;white-space:nowrap}
+.btn:hover{background:#ffc470}
+
+.hero{background:var(--pizarra);color:#fff;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.logo{font-weight:700;font-stretch:88%;font-size:1.16rem;letter-spacing:-.01em;text-decoration:none}
+.top .btn{min-height:44px;padding-inline:16px;font-size:1rem}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-top:clamp(20px,3.5vw,44px)}
+.intro p{font-size:1.125rem;max-width:36ch}
+
+.casa{position:relative;max-width:940px;margin:clamp(12px,2vw,20px) auto 0;aspect-ratio:1700/1003;--x:50%}
+.casa img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none;pointer-events:none}
+.casa .est{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.casa .ter{clip-path:inset(0 0 0 var(--x))}
+.corte{position:absolute;top:0;bottom:6%;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.corte::after{content:"";position:absolute;left:50%;bottom:0;width:48px;height:48px;transform:translate(-50%,40%);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='m18 16-8 8 8 8M30 16l8 8-8 8' fill='none' stroke='%231e2327' stroke-width='3'/%3E%3C/svg%3E") center/100%}
+.casa input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.casa:has(input:focus-visible) .corte::after{outline:3px solid var(--ambar);outline-offset:3px}
+.mando{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;max-width:1080px;margin:0 auto;padding:22px 0 clamp(28px,4vw,48px)}
+.mando button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;justify-self:start}
+.mando button:last-child{justify-self:end}
+.sis{display:flex;border:0;margin:0;padding:4px;background:var(--hondo);border-radius:5px}
+.sis label{position:relative;cursor:pointer}
+.sis input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sis span{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:3px;font-weight:620;white-space:nowrap}
+.sis input:checked+span{background:#fff;color:var(--tinta)}
+.sis input:focus-visible+span{outline:3px solid var(--ambar);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sec>.w>p.baj{max-width:56ch;margin-top:16px;color:var(--gris)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(28px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+.dos p{margin-top:8px;max-width:46ch}
+.dos img{width:100%;margin-bottom:20px}
+.capas{list-style:none;padding:0;margin-top:18px;counter-reset:c;columns:2;column-gap:24px;font-size:1rem}
+.capas li{counter-increment:c;break-inside:avoid;padding:7px 0 7px 1.6em;text-indent:-1.6em}
+.capas li::before{content:counter(c);display:inline-block;width:1.6em;text-indent:0;font-weight:680}
+
+.vent{margin-top:clamp(56px,8vw,96px)}
+.vent .baj{max-width:56ch;margin-top:16px;color:var(--gris)}
+.corte3{position:relative;max-width:480px;margin:0 auto 24px;padding-top:17.0%}
+.corte3 img{margin:0}
+.corte3 svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--tinta);stroke-width:3}
+.corte3 circle{fill:var(--tinta);stroke:none}
+.corte3 .p{stroke:#fff;stroke-width:3}
+.corte3 text{fill:#fff;stroke:none;font-size:46px;font-weight:680;text-anchor:middle}
+.corte3 .aire{stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+
+.mods{background:#fff}
+.mods figure img{width:100%;object-fit:cover}
+.gran{margin-top:clamp(28px,4vw,44px)}
+.gran img{aspect-ratio:2.3}
+@media (min-width:821px){.gran figcaption{justify-content:flex-start}.gran figcaption p{flex:1 1 0;max-width:none;margin-left:24px}}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px;margin-top:40px}
+.tres img{aspect-ratio:1.5}
+.mods figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px;padding-top:14px}
+.mods figcaption p{flex-basis:100%;color:var(--gris);max-width:52ch}
+.m2{font-size:1.2rem;font-weight:560;font-variant-numeric:tabular-nums}
+.mods figcaption a{margin-top:4px;min-height:44px;display:inline-flex;align-items:center;font-weight:620;text-underline-offset:5px;text-decoration-thickness:1px}
+.nota{margin-top:28px;color:var(--gris);font-size:.95rem}
+
+.ref{background:var(--hondo);color:#fff;display:grid;grid-template-columns:1fr 1fr}
+.ref img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.ref div{padding:clamp(48px,7vw,104px) clamp(20px,5vw,72px);max-width:660px;align-self:center}
+.cifra{white-space:nowrap;font-size:clamp(2.2rem,4.5vw,3.9rem);font-weight:680;font-stretch:88%;letter-spacing:-.025em;line-height:1.02;margin-top:20px}
+.mas{font-size:1.4rem;font-weight:560;margin-top:8px;color:var(--ambar)}
+.ref .txt{margin:22px 0 28px;max-width:46ch}
+
+footer{padding-block:36px max(36px,env(safe-area-inset-bottom))}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:24px;text-underline-offset:4px}
+@media (max-width:820px){
+ .intro,.dos,.tres,.ref{grid-template-columns:minmax(0,1fr)}
+ .casa{margin-inline:-14px;margin-top:20px}
+ .mando{grid-template-columns:1fr 1fr;gap:4px 16px;padding-top:26px}
+ .sis{grid-column:1/-1;grid-row:1}.sis label{flex:1}.sis span{justify-content:center}
+ .gran img{aspect-ratio:1.5}
+ .ref img{max-height:340px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+ <div class="top"><a class="logo" href="./">Smart Building Uruguay</a><a class="btn" data-wa="Hola, vi la web de Smart Building y quiero hacer una consulta." href="https://wa.me/59898526226">WhatsApp</a></div>
+ <div class="intro">
+  <h1>Tu casa, de la estructura a la llave</h1>
+  <p>Construimos en wood frame y steel frame en Maldonado y Rocha. Deslizá el dibujo para ver cómo está hecha por dentro.</p>
+ </div>
+ <div class="casa" id="casa">
+  <img class="est" id="est" alt="Dibujo de la estructura de la casa en wood frame" src="img/estructura-wood-1700.webp" srcset="img/estructura-wood-1000.webp 1000w,img/estructura-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003" fetchpriority="high">
+  <img class="ter" id="ter" alt="Dibujo de la misma casa terminada" src="img/terminada-wood-1700.webp" srcset="img/terminada-wood-1000.webp 1000w,img/terminada-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003" fetchpriority="high">
+  <div class="corte"></div>
+  <input type="range" id="rg" min="0" max="100" step="1" value="50" aria-label="Cuánto se ve de la estructura y cuánto de la casa terminada">
+ </div>
+ <div class="mando">
+  <button type="button" data-a="100">Ver estructura</button>
+  <fieldset class="sis"><legend class="vh">Sistema constructivo</legend>
+   <label><input type="radio" name="s" value="wood" checked><span>Wood frame</span></label>
+   <label><input type="radio" name="s" value="steel"><span>Steel frame</span></label></fieldset>
+  <button type="button" data-a="0">Ver terminada</button>
+ </div>
+</div></header>
+
+<main>
+<section class="sec" id="sistemas"><div class="w">
+ <h2>Dos sistemas, el mismo muro por capas</h2>
+ <p class="baj">Los dos se montan en seco. Cambia el material de la estructura, y te ayudamos a elegir según el terreno y el proyecto.</p>
+ <div class="dos">
+  <article><img src="img/capas-wood-1200.webp" srcset="img/capas-wood-700.webp 700w,img/capas-wood-1200.webp 1200w" sizes="(max-width:820px) 100vw,560px" width="1200" height="857" loading="lazy" alt="Muro de wood frame abierto por capas, de la estructura de pino al revestimiento de madera">
+   <h3>Wood frame</h3><p>Estructura de pino tratado. Es liviana, cálida y se apoya bien sobre pilotes.</p></article>
+  <article><img src="img/capas-steel-1200.webp" srcset="img/capas-steel-700.webp 700w,img/capas-steel-1200.webp 1200w" sizes="(max-width:820px) 100vw,560px" width="1200" height="857" loading="lazy" alt="Muro de steel frame abierto por capas, de los perfiles galvanizados a la chapa acanalada negra">
+   <h3>Steel frame</h3><p>Estructura de perfiles de acero galvanizado. Es precisa, estable y no la atacan los insectos.</p></article>
+ </div>
+ <div class="vent" id="muro">
+  <h2>El muro respira</h2>
+  <p class="baj">Dos clavaderas cruzadas separan el revestimiento y dejan una cámara de aire. Por ahí sale la humedad, y en verano entra menos calor.</p>
+  <div class="dos">
+   <article><div class="corte3"><img src="img/corte-wood-1000.webp" srcset="img/corte-wood-600.webp 600w,img/corte-wood-1000.webp 1000w" sizes="(max-width:820px) 92vw,480px" width="1000" height="1399" loading="lazy" alt="Corte del muro de wood frame: se ven los espesores de cada capa y la cámara de aire detrás del revestimiento"><svg viewBox="0 0 1000 1569" aria-hidden="true"><path d="M225 88V108L595 689"/><circle class="p" cx="595" cy="689" r="8"/><circle cx="225" cy="52" r="37"/><text x="225" y="68">7</text><path d="M323 88V108L624 676"/><circle class="p" cx="624" cy="676" r="8"/><circle cx="323" cy="52" r="37"/><text x="323" y="68">6</text><path d="M421 88V108L657 660"/><circle class="p" cx="657" cy="660" r="8"/><circle cx="421" cy="52" r="37"/><text x="421" y="68">5</text><path d="M519 88V108L623 611"/><circle class="p" cx="623" cy="611" r="8"/><circle cx="519" cy="52" r="37"/><text x="519" y="68">4</text><path d="M617 88V108L685 647"/><circle class="p" cx="685" cy="647" r="8"/><circle cx="617" cy="52" r="37"/><text x="617" y="68">3</text><path d="M715 88V108L624 466"/><circle class="p" cx="624" cy="466" r="8"/><circle cx="715" cy="52" r="37"/><text x="715" y="68">2</text><path d="M813 88V108L753 615"/><circle class="p" cx="753" cy="615" r="8"/><circle cx="813" cy="52" r="37"/><text x="813" y="68">1</text><path d="M911 88V108L832 557"/><circle class="p" cx="832" cy="557" r="8"/><circle cx="911" cy="52" r="37"/><text x="911" y="68">8</text><path class="aire" d="M717 1395L722 1255m-15 20l15 -20l14 20"/><path class="aire" d="M724 1191L728 1051m-15 20l15 -20l14 20"/><path class="aire" d="M730 987L735 847m-15 20l15 -20l14 20"/></svg></div><h3>Corte en wood frame</h3><ol class="capas"><li>Montante de pino</li><li>Aislación</li><li>Placa de OSB</li><li>Barrera de agua y viento</li><li>Clavadera vertical, con cámara de aire</li><li>Clavadera horizontal</li><li>Siding de madera</li><li>Placa de yeso interior</li></ol></article>
+   <article><div class="corte3"><img src="img/corte-steel-1000.webp" srcset="img/corte-steel-600.webp 600w,img/corte-steel-1000.webp 1000w" sizes="(max-width:820px) 92vw,480px" width="1000" height="1399" loading="lazy" alt="Corte del muro de steel frame: se ven los espesores de cada capa y la cámara de aire detrás del revestimiento"><svg viewBox="0 0 1000 1569" aria-hidden="true"><path d="M225 88V108L617 679"/><circle class="p" cx="617" cy="679" r="8"/><circle cx="225" cy="52" r="37"/><text x="225" y="68">7</text><path d="M323 88V108L646 665"/><circle class="p" cx="646" cy="665" r="8"/><circle cx="323" cy="52" r="37"/><text x="323" y="68">6</text><path d="M421 88V108L680 649"/><circle class="p" cx="680" cy="649" r="8"/><circle cx="421" cy="52" r="37"/><text x="421" y="68">5</text><path d="M519 88V108L645 601"/><circle class="p" cx="645" cy="601" r="8"/><circle cx="519" cy="52" r="37"/><text x="519" y="68">4</text><path d="M617 88V108L707 637"/><circle class="p" cx="707" cy="637" r="8"/><circle cx="617" cy="52" r="37"/><text x="617" y="68">3</text><path d="M715 88V108L616 470"/><circle class="p" cx="616" cy="470" r="8"/><circle cx="715" cy="52" r="37"/><text x="715" y="68">2</text><path d="M813 88V108L788 636"/><circle class="p" cx="788" cy="636" r="8"/><circle cx="813" cy="52" r="37"/><text x="813" y="68">1</text><path d="M911 88V108L811 567"/><circle class="p" cx="811" cy="567" r="8"/><circle cx="911" cy="52" r="37"/><text x="911" y="68">8</text><path class="aire" d="M737 1384L742 1244m-15 20l15 -20l14 20"/><path class="aire" d="M745 1180L749 1040m-15 20l15 -20l14 20"/><path class="aire" d="M752 976L756 836m-15 20l15 -20l14 20"/></svg></div><h3>Corte en steel frame</h3><ol class="capas"><li>Perfil galvanizado</li><li>Aislación</li><li>Placa de OSB</li><li>Barrera de agua y viento</li><li>Clavadera vertical, con cámara de aire</li><li>Clavadera horizontal</li><li>Chapa acanalada</li><li>Placa de yeso interior</li></ol></article>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec mods" id="modelos"><div class="w">
+ <h2>Algunos modelos</h2>
+ <p class="baj">Son puntos de partida. Se adaptan a tu terreno, a los metros que necesitás y a la terminación que te guste.</p>
+ <figure class="gran"><img src="img/barn-villa-1600.webp" srcset="img/barn-villa-800.webp 800w,img/barn-villa-1600.webp 1600w" sizes="(max-width:1200px) 100vw,1160px" width="1600" height="594" loading="lazy" alt="Barn Villa: casa a dos aguas de madera con galería y cerchas a la vista">
+  <figcaption><h3>Barn Villa</h3><span class="m2">194 m²</span><p>Nave principal a dos aguas, con cerchas de madera a la vista y galería al frente.</p><a data-wa="Hola, vi la Barn Villa (194 m²) en la web y quiero consultar." href="https://wa.me/59898526226">Consultar por Barn Villa</a></figcaption></figure>
+ <div class="tres">
+  <figure><img src="img/club-800.webp" srcset="img/club-800.webp 800w,img/club-1600.webp 1600w" sizes="(max-width:820px) 100vw,370px" width="800" height="250" loading="lazy" alt="Club: casa de madera en dos volúmenes con pérgola y deck"><figcaption><h3>Club</h3><span class="m2">125 m²</span><p>Dos volúmenes unidos por el deck y la pérgola.</p><a data-wa="Hola, vi el modelo Club (125 m²) en la web y quiero consultar." href="https://wa.me/59898526226">Consultar por Club</a></figcaption></figure>
+  <figure><img src="img/atelier-800.webp" srcset="img/atelier-800.webp 800w,img/atelier-1600.webp 1600w" sizes="(max-width:820px) 100vw,370px" width="800" height="446" loading="lazy" alt="Atelier: casa de chapa negra con techo a dos aguas y deck"><figcaption><h3>Atelier</h3><span class="m2">90 m²</span><p>Steel frame, chapa negra y mucha altura interior.</p><a data-wa="Hola, vi el modelo Atelier (90 m²) en la web y quiero consultar." href="https://wa.me/59898526226">Consultar por Atelier</a></figcaption></figure>
+  <figure><img src="img/nordica-800.webp" srcset="img/nordica-800.webp 800w,img/nordica-1600.webp 1600w" sizes="(max-width:820px) 100vw,370px" width="800" height="490" loading="lazy" alt="Nórdica: casa compacta con frente vidriado a dos aguas"><figcaption><h3>Nórdica</h3><span class="m2">45 m²</span><p>Compacta y completa, para empezar y crecer después.</p><a data-wa="Hola, vi el modelo Nórdica (45 m²) en la web y quiero consultar." href="https://wa.me/59898526226">Consultar por Nórdica</a></figcaption></figure>
+ </div>
+ <p class="nota">Las imágenes son renders de proyecto.</p>
+</div></section>
+
+<section class="ref" id="precio">
+ <img src="img/cercha-1600.webp" srcset="img/cercha-800.webp 800w,img/cercha-1600.webp 1600w" sizes="(max-width:820px) 100vw,50vw" width="1600" height="1062" loading="lazy" alt="Cercha de madera a la vista bajo un techo a dos aguas">
+ <div><h2>Precio de referencia</h2>
+  <p class="cifra">USD 1.500 por m²</p><p class="mas">más IVA y BPS</p>
+  <p class="txt">Es una base para que hagas tus números. El precio final depende del terreno, el diseño y las terminaciones. No incluye el terreno ni las conexiones de UTE y OSE.</p>
+  <a class="btn" data-wa="Hola, vi la web de Smart Building y quiero un presupuesto para mi casa." href="https://wa.me/59898526226">Pedir presupuesto por WhatsApp</a></div>
+</section>
+</main>
+
+<footer><div class="w"><b>Smart Building Uruguay</b><div><a href="https://wa.me/59898526226">098 526 226</a><a href="mailto:smartbuildinguruguay@gmail.com">smartbuildinguruguay@gmail.com</a><a href="https://www.instagram.com/smartbuildinguruguay/">Instagram</a></div></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),casa=$('#casa'),rg=$('#rg');
+document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/59898526226?text='+encodeURIComponent(a.dataset.wa));
+let raf;const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pon=v=>{rg.value=v;casa.style.setProperty('--x',v+'%')};
+const ir=(b)=>{cancelAnimationFrame(raf);const a=+rg.value;if(quieto)return pon(b);const t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/650)),e=1-(1-k)**3;casa.style.setProperty('--x',a+(b-a)*e+'%');rg.value=a+(b-a)*e;if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+rg.addEventListener('input',()=>{cancelAnimationFrame(raf);casa.style.setProperty('--x',rg.value+'%')});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ir(+b.dataset.a));
+const src=(k,s,w)=>`img/${k}-${s}-${w}.webp`;
+document.querySelectorAll('[name=s]').forEach(r=>r.onchange=()=>{const s=r.value;for(const[id,k]of[['est','estructura'],['ter','terminada']]){const i=$('#'+id);i.srcset=src(k,s,1000)+' 1000w,'+src(k,s,1700)+' 1700w';i.src=src(k,s,1700)}$('#est').alt='Dibujo de la estructura de la casa en '+s+' frame'});
+const pre=()=>['estructura','terminada'].forEach(k=>{const i=new Image;i.sizes='(max-width:940px) 100vw,940px';i.srcset=src(k,'steel',1000)+' 1000w,'+src(k,'steel',1700)+' 1700w'});
+addEventListener('load',()=>setTimeout(pre,600));
+</script>
+</body></html>
