@@ -161,7 +161,6 @@ body{--l:#33383d14;--l2:#33383d1f}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pista::after{display:none}}
 .top .cfg{margin-left:auto;min-height:44px;display:inline-flex;align-items:center;font-weight:620;text-underline-offset:5px}.intro.rot>.btn{justify-self:start}@media(max-width:560px){.top .cfg{display:none}}
 
-
 /* sistema */
 h1,h2,.cifra{font-weight:760;font-stretch:118%;letter-spacing:-.028em;line-height:1.06}h2{font-size:clamp(1.65rem,3.1vw,2.6rem)}.cifra{font-size:clamp(1.75rem,3.6vw,3.1rem)}
 .sma{background:#1d2125;color:#fff;padding-block:clamp(36px,5vw,72px) clamp(48px,7vw,96px)}
@@ -235,13 +234,14 @@ h1,h2,.cifra{font-weight:760;font-stretch:118%;letter-spacing:-.028em;line-heigh
  <div class="ve"><div class="w"><ul><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 10h52v44H6zM30 10v18M30 38v16M6 34h14M44 34h14"/><path d="M30 28a10 10 0 0 1-10 6"/><path class="r" d="M37 21l5 5 10-11"/></svg><b>Proyecto resuelto de entrada</b><span>Te ahorrás el tiempo y los costos del anteproyecto y de los planos, porque el diseño ya está hecho.</span></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28l10 10v34H18z"/><path d="M46 6v10h10M12 14v42h36"/><path class="r" d="M27 38v-9l9-7 9 7v9zM36 38v-7"/></svg><b>Planos listos para presentar</b><span>Arquitectura, estructura, sanitaria y eléctrica: todo lo que pide la Intendencia, según la normativa local.</span></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50c8-7 14-7 22-3s16 3 34-7M4 58c10-6 18-6 26-3s18 2 30-5M4 42c4-4 8-5 12-5M52 33l8-4"/><path class="r" d="M20 37V21l13-11 13 11v13M33 37V27"/></svg><b>Se adapta a vos y a tu terreno</b><span>Lo ajustamos a tu terreno y a la normativa, y hacemos tus cambios antes de presentarlo.</span></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 34V8h26l26 26-24 24z"/><circle cx="18" cy="20" r="4"/><g class="r" transform="translate(35 33) rotate(0)"><path d="M6-6c-1-3-4-4-6-4-4 0-6 2-6 5 0 7 12 3 12 10 0 3-3 5-6 5s-6-1-7-4M0-14v28"/></g></svg><b>Precio al instante</b><span>Cambiás un ambiente o un material y ves cuánto vale en el momento.</span></li></ul></div></div></section>
 <script>(()=>{const s=document.getElementById('arma'),c=s.querySelector('.caps'),P=[...c.querySelectorAll('picture:not([data-x])')],X=[...c.querySelectorAll('[data-x]')],B=[...s.querySelectorAll('.ch button')],asa=c.querySelector('.asa'),q=matchMedia('(prefers-reduced-motion:reduce)'),ch=matchMedia('(max-width:760px)');
 let n=0,e=100,an=false,auto=!q.matches,ve=false,listo=false;const esp=ms=>new Promise(r=>setTimeout(r,ms)),des=()=>ch.matches?52:66,lin=v=>c.style.setProperty('--l',v+'%'),pon=v=>{e=v;c.style.setProperty('--e',v+'%');lin(v);asa.setAttribute('aria-valuenow',Math.round(v))};
-const va=(a,b,ms,f)=>new Promise(r=>{if(q.matches||document.hidden){f(b);return r()}const t0=performance.now(),p=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms));f(a+(b-a)*k*k*(3-2*k));k<1?requestAnimationFrame(p):r()};requestAnimationFrame(p)}),carga=async p=>{const m=p.querySelector('img');m.loading='eager';try{await m.decode()}catch(x){}};
-const abre=async()=>{await carga(X[n]);X.forEach((x,j)=>x.className=j===n?'es':'');await va(e,des(),1100,pon);c.classList.remove('mov')};
-const pasa=async i=>{if(an||i===n)return;an=true;c.classList.add('mov');B.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));const a=P[n],b=P[i];await carga(b);await va(e,100,600,pon);X.forEach(x=>x.className='');c.style.setProperty('--k','0%');b.className='en';await va(0,100,850,v=>{c.style.setProperty('--k',v+'%');lin(v)});a.className='';b.className='va';n=i;await esp(q.matches?0:500);await abre();an=false};
-B.forEach((b,i)=>b.onclick=()=>{auto=false;pasa(i)});c.classList.add('mov');pon(100);
-let id=null;const mv=x=>{const r=c.getBoundingClientRect();pon(Math.max(4,Math.min(96,(x-r.left)/r.width*100)))};asa.onpointerdown=v=>{if(an)return;auto=false;id=v.pointerId;asa.setPointerCapture(id)};asa.onpointermove=v=>{if(v.pointerId===id)mv(v.clientX)};asa.onpointerup=asa.onpointercancel=()=>id=null;
+// cada cambio lleva un turno: si se toca otro estilo a mitad de camino, el anterior se corta y arranca el nuevo
+let tk=0,id=null;const va=(a,b,ms,f,t)=>new Promise(r=>{if(q.matches||document.hidden||!ms){f(b);return r()}const t0=performance.now(),p=x=>{if(t!==tk)return r();const k=Math.max(0,Math.min(1,(x-t0)/ms));f(a+(b-a)*k*k*(3-2*k));k<1?requestAnimationFrame(p):r()};requestAnimationFrame(p)}),carga=async p=>{const m=p.querySelector('img');m.loading='eager';try{await m.decode()}catch(x){}};
+const abre=async(t,ms)=>{await carga(X[n]);if(t!==tk)return;X.forEach((x,j)=>x.className=j===n?'es':'');await va(e,des(),ms,pon,t);if(t===tk){c.classList.remove('mov');an=false}};
+const pasa=async(i,ya)=>{if(i===n||an&&!ya)return;const t=++tk,a=P[n],b=P[i];n=i;an=true;id=null;c.classList.add('mov');B.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));P.forEach(x=>x.className=x===a?'va':'');await Promise.all([carga(b),va(e,100,ya?(e<99?140:0):600,pon,t)]);if(t!==tk)return;X.forEach(x=>x.className='');c.style.setProperty('--k','0%');b.className='en';await va(0,100,ya?360:850,v=>{c.style.setProperty('--k',v+'%');lin(v)},t);if(t!==tk)return;a.className='';b.className='va';await esp(q.matches?0:ya?160:500);if(t===tk)await abre(t,ya?650:1100)};
+B.forEach((b,i)=>b.onclick=()=>{auto=false;pasa(i,1)});c.classList.add('mov');pon(100);
+const mv=x=>{const r=c.getBoundingClientRect();pon(Math.max(4,Math.min(96,(x-r.left)/r.width*100)))};asa.onpointerdown=v=>{if(an)return;auto=false;id=v.pointerId;asa.setPointerCapture(id)};asa.onpointermove=v=>{if(v.pointerId===id)mv(v.clientX)};asa.onpointerup=asa.onpointercancel=()=>id=null;
 asa.onkeydown=v=>{const d={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[v.key];if(!d||an)return;v.preventDefault();auto=false;pon(Math.max(4,Math.min(96,e+d)))};
-new IntersectionObserver(async([v])=>{ve=v.isIntersecting;if(ve&&!listo){listo=true;an=true;await esp(q.matches?0:900);await abre();an=false}},{threshold:.35}).observe(c);setInterval(()=>{if(auto&&ve&&!an&&!document.hidden)pasa((n+1)%5)},6500)})()</script>
+new IntersectionObserver(async([v])=>{ve=v.isIntersecting;if(ve&&!listo){listo=true;an=true;const t=tk;await esp(q.matches?0:900);if(t===tk)abre(t,1100);[...P,...X].forEach(carga)}},{threshold:.35}).observe(c);setInterval(()=>{if(auto&&ve&&!an&&!document.hidden)pasa((n+1)%5)},6500)})()</script>
 <!-- fin arma -->
 <!-- sistema -->
 <section class="sma" id="sistema"><div class="w">
@@ -258,32 +258,6 @@ new IntersectionObserver(async([v])=>{ve=v.isIntersecting;if(ve&&!listo){listo=t
 B.forEach((b,i)=>{b.onclick=()=>{para();va(i)};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();para();va(n+d,1)}}});a.addEventListener('pointerenter',para);
 if(innerWidth>900&&!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{if(t===-1)return;clearInterval(t);t=0;if(e.isIntersecting)t=setInterval(()=>va(n+1),6500)},{threshold:.5}).observe(a)})()</script>
 <!-- fin sistema -->
-<header class="hero"><div class="w">
- <div class="intro rot">
-  <h2>Mirala por dentro, capa por capa</h2>
-  <p>Construimos en wood frame y steel frame. Seguí bajando y mirá cómo se abre la casa.</p>
- </div>
- <div class="pista" id="pista"><div class="fija">
- <div class="casa" id="casa">
-  <img data-k="estructura" alt="Dibujo de la estructura de la casa en wood frame" src="img/estructura-wood-1000.webp" srcset="img/estructura-wood-1000.webp 1000w,img/estructura-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003" fetchpriority="high">
-  <img data-k="aislacion" alt="" src="img/aislacion-wood-1000.webp" srcset="img/aislacion-wood-1000.webp 1000w,img/aislacion-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003">
-  <img data-k="osb" alt="" src="img/osb-wood-1000.webp" srcset="img/osb-wood-1000.webp 1000w,img/osb-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003">
-  <img data-k="barrera" alt="" src="img/barrera-wood-1000.webp" srcset="img/barrera-wood-1000.webp 1000w,img/barrera-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003">
-  <img data-k="clavaderas" alt="" src="img/clavaderas-wood-1000.webp" srcset="img/clavaderas-wood-1000.webp 1000w,img/clavaderas-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003">
-  <img data-k="terminada" alt="Dibujo de la misma casa terminada" src="img/terminada-wood-1000.webp" srcset="img/terminada-wood-1000.webp 1000w,img/terminada-wood-1700.webp 1700w" sizes="(max-width:940px) 100vw,940px" width="1700" height="1003" fetchpriority="high">
-  <div class="corte"></div>
-  <input type="range" id="rg" min="0" max="100" step="1" value="24" aria-label="Abrir la casa por capas, de terminada a estructura">
- </div>
- <div class="mando">
-  <button type="button" data-a="100">Ver estructura</button>
-  <fieldset class="sis"><legend class="vh">Sistema constructivo</legend>
-   <label><input type="radio" name="s" value="wood" checked><span>Wood frame</span></label>
-   <label><input type="radio" name="s" value="steel"><span>Steel frame</span></label></fieldset>
-  <button type="button" data-a="0">Ver terminada</button>
- </div>
- </div></div>
-</div></header>
-
 <main>
 <section class="sec" id="sistemas"><div class="w">
  <div class="rot"><h2>Dos sistemas, el mismo muro por capas</h2><p class="baj">Los dos se montan en seco. Cambia el material de la estructura, y te ayudamos a elegir según el terreno y el proyecto.</p></div>
@@ -326,25 +300,9 @@ if(innerWidth>900&&!matchMedia('(prefers-reduced-motion:reduce)').matches)new In
 <footer><div class="w"><b>Smart Building Uruguay</b><div><a href="casa/">Armá tu casa</a><a href="https://wa.me/59898526226">098 526 226</a><a href="mailto:smartbuildinguruguay@gmail.com">smartbuildinguruguay@gmail.com</a><a href="https://www.instagram.com/smartbuilding_uy/">Instagram</a></div></div></footer>
 
 <script>
-const $=s=>document.querySelector(s),casa=$('#casa'),rg=$('#rg');
+const $=s=>document.querySelector(s);
 document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/59898526226?text='+encodeURIComponent(a.dataset.wa));
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// la casa se abre por capas: v=0 terminada, v=100 estructura; cada capa asoma detras de la anterior
-const capas=[...casa.querySelectorAll('[data-k]')],B=9,pista=$('#pista'),fija=$('.fija');let v=24,meta0=24,raf=0;
-const pinta=()=>{const L=v/100*(100+4*B),e=i=>Math.min(100,Math.max(0,L-(4-i)*B));// e(0) fin de estructura ... e(4) inicio de terminada
- capas.forEach((im,i)=>{const a=i?e(i-1):0,b=i<5?e(i):100;im.style.clipPath=`inset(0 ${100-b}% 0 ${a}%)`;im.style.visibility=b>a?'visible':'hidden'});
- casa.style.setProperty('--x',Math.min(e(4),innerWidth<900?92:100)+'%')};
-const paso=()=>{const d=meta0-v;if(Math.abs(d)<.08||quieto){v=meta0;raf=0}else{v+=d*.16;raf=requestAnimationFrame(paso)}rg.value=v;pinta()};
-const ir=b=>{meta0=b;if(!raf)raf=requestAnimationFrame(paso)};
-rg.addEventListener('input',()=>{cancelAnimationFrame(raf);raf=0;v=meta0=+rg.value;pinta()});
-document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ir(+b.dataset.a));
-const mide=()=>document.documentElement.style.setProperty('--top',Math.max(0,(innerHeight-fija.offsetHeight)/2)+'px');
-let ult=-1;const baja=()=>{if(quieto)return;const r=pista.getBoundingClientRect(),ex=r.height-fija.offsetHeight,top=Math.max(0,(innerHeight-fija.offsetHeight)/2),k=Math.min(1,Math.max(0,(top-r.top)/(ex*.88)));if(Math.abs(k-ult)>.0005){if(ult>=0||k>0)ir(24+76*k);ult=k}};
-addEventListener('scroll',baja,{passive:true});addEventListener('resize',()=>{mide();baja()});mide();pinta();baja();addEventListener('load',()=>{mide();baja()});
-const src=(k,s,w)=>`img/${k}-${s}-${w}.webp`;
-document.querySelectorAll('[name=s]').forEach(r=>r.onchange=()=>{const s=r.value;capas.forEach(i=>{const k=i.dataset.k;i.srcset=src(k,s,1000)+' 1000w,'+src(k,s,1700)+' 1700w';i.src=src(k,s,1000)});capas[0].alt='Dibujo de la estructura de la casa en '+s+' frame'});
-const pre=()=>capas.forEach(q=>{const i=new Image,k=q.dataset.k;i.sizes='(max-width:940px) 100vw,940px';i.srcset=src(k,'steel',1000)+' 1000w,'+src(k,'steel',1700)+' 1700w'});
-addEventListener('load',()=>setTimeout(pre,2500));
 const vid=$('#vid'),pasos=[...document.querySelectorAll('.proc [data-t]')];let paro=false;
 const marca=()=>{let n=0;pasos.forEach((b,i)=>{if(vid.currentTime+.04>=+b.dataset.t)n=i});pasos.forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};
 let vr;const sigue=()=>{marca();if(!vid.paused)vr=requestAnimationFrame(sigue)};
