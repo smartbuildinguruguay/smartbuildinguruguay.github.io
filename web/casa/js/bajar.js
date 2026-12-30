@@ -9,7 +9,7 @@ const A=[
  ['bano','claro','Piso de baños en porcelanato claro',''],['bpa','igual','Pared del baño igual que el piso',''],['bdu','igual','Ducha igual que la pared',''],['puer','blanca','Puertas enchapadas blancas',''],
  ['ciel','pino','Cielorraso de aleros en pino',''],['ciel','fbla','Cielorraso de aleros en fibrocemento pintado',''],
  ['cema','yeso','Cenefa de yeso en vez de madera','Mantiene la luz perimetral.'],['luz','sin','Sin cenefa perimetral','Con luces embutidas en el techo.'],['fron','sin','Sin ventana en el frontón','Entra menos luz al estar.'],
- ['marc','alu','Ventanas de aluminio','El PVC aísla mejor.'],['pvcc','blanco','PVC blanco en vez de grafito','El color se paga aparte.'],['vid','simple','Vidrio simple','La diferencia es chica y el doble vidrio la devuelve en calefacción: es lo último que conviene recortar.'],
+ ['marc','alu','Ventanas de aluminio','El PVC aísla mejor.'],['pvcc','blanco','PVC blanco en vez del europeo','El europeo aísla y cierra mejor.'],['vid','simple','Vidrio simple','La diferencia es chica y el doble vidrio la devuelve en calefacción: es lo último que conviene recortar.'],
  ['pext','deck','Galería con piso de deck','Va sobre postes y no lleva losa.'],['toi','no','Sin toilette',''],['ban','base','Un baño menos','También baja la superficie.'],['gmat','madera','Galería en madera',''],['horb','no','Dejar el horno de barro para después','La base se puede dejar prevista.']];
 // o: casa. mide(casa) devuelve {t: total, m: m² interiores}. mas: cambios propios de cada pantalla [{n, tx, no, crece}]
 import {con} from './plano.js';
