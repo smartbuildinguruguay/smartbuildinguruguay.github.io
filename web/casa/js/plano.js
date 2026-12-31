@@ -17,8 +17,8 @@ export const DORM=f=>f==='mini'?2:3;
 const LAP=4; // distancia mayor entre postes de galería, en metros
 export const PEND=.36,ALE=.6; // pendiente y largo del alero, iguales en todos los estilos
 export const ESTILO={garzon:{pend:PEND,al:ALE,ext:'chapa',techo:'negro',pext:'ladrillo',piso:'porcelanato'},nordico:{pend:PEND,al:ALE,cub:'dosaguas',ale:'marco',ext:'pino',techo:'negro',pext:'deck',piso:'vinilico'},ranchero:{pend:PEND,al:ALE,ext:'blanco',techo:'rojo',pext:'ladrillo',piso:'lapacho'},
- campo:{pend:PEND,al:ALE,cub:'dosaguas',ext:'rare',techo:'tierra',pext:'ladrillo',piso:'porcelanato',cint:'pino'},moderno:{pend:PEND,al:ALE,cub:'plano',ext:'rmar',techo:'negro',pext:'cemento',piso:'porcelanato',ciel:'lapacho',bano:'gris',ale:'ras',gmat:'cano'},
- shed:{pend:PEND,al:ALE,cub:'inclinado',ale:'ras',ext:'lapacho',techo:'negro',pext:'deck',piso:'vinilico',ciel:'lapacho'},japandi:{pend:PEND,al:ALE,cub:'cuatro',ext:'rgre',techo:'grafito',pext:'deck',piso:'vinilico',cint:'euca',ciel:'euca',bano:'madera',bpa:'claro'},
+ campo:{pend:PEND,al:ALE,cub:'dosaguas',ext:'blanco',techo:'rojo',pext:'ladrillo',piso:'porcelanato',cint:'pino'},moderno:{pend:PEND,al:ALE,cub:'plano',ext:'rmar',techo:'negro',pext:'cemento',piso:'porcelanato',ciel:'lapacho',bano:'gris',ale:'ras',gmat:'cano'},
+ shed:{pend:PEND,al:ALE,cub:'inclinado',ale:'ras',ext:'lapacho',techo:'negro',pext:'deck',piso:'vinilico',ciel:'lapacho'},japandi:{pend:PEND,al:ALE,cub:'cuatro',ext:'pino',cex:'azul',techo:'grafito',pext:'deck',piso:'vinilico',cint:'euca',ciel:'euca',bano:'madera',bpa:'claro'},
  costero:{pend:PEND,al:ALE,ext:'blanco',techo:'zinc',pext:'cemento',piso:'porcelanato',ciel:'euca',cano:'galva'}};
 // revestimiento de afuera: primero el material y después su color. 'propio' es el de fábrica: chapa negra, pino natural, revoque marfil
 // techo: color de la chapa, y perfil de la chapa en techo y pared
