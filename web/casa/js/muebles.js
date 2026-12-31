@@ -1,5 +1,5 @@
 // Muebles a medida: qué hay en cada ambiente, en cuántos módulos se parte y qué lleva cada uno. Medidas en metros.
-export const FRE={blanco:'Blanco mate',roble:'Roble claro',grafito:'Grafito',arena:'Arena',verde:'Verde salvia',azul:'Azul noche'},MES={gris:'Granito gris',negro:'Granito negro absoluto',blanco:'Cuarzo blanco',simil:'Cuarzo símil mármol',sint:'Sinterizado'};
+export const FRE={blanco:'Blanco mate',roble:'Roble claro',grafito:'Grafito',arena:'Cachemira',verde:'Verde bosque',azul:'Azul petróleo',terra:'Terracota'},MES={gris:'Granito gris',negro:'Granito negro absoluto',blanco:'Cuarzo blanco',simil:'Cuarzo calacatta',sint:'Sinterizado gris',marq:'Sinterizado negro marquina',verd:'Sinterizado verde alpi'};
 // lo que puede llevar cada módulo
 export const TIPO={base:{p:'Puertas',c:'Cajones',h:'Hueco con estante',l:'Libre abajo'},isla:{p:'Puertas',c:'Cajones',h:'Hueco con estante'},placard:{b:'Para colgar',m:'Colgar y cajones',e:'Estantes'},comoda:{c:'Cajones',p:'Puertas',h:'Hueco con estante'},vanitory:{c:'Cajones',p:'Puertas',h:'Hueco con estante'},aereo:{p:'Puertas',h:'Hueco con estante'},torre:{}},FIJO={o:'Horno',s:'Pileta',f:'Regleta',v:'Lavavajillas',t:'Torre con horno empotrado'};
 export const mu0=()=>({on:false,fre:'blanco',mes:'blanco',hb:.3,m:{}});
